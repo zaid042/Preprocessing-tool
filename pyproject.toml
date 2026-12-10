@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preprocessing-tool"
+version = "0.1.0"
+description = "Local-first data preprocessing toolkit for data science and ML."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas", "numpy", "scikit-learn", "joblib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
