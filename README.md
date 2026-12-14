@@ -4,8 +4,8 @@ Local-first data preprocessing toolkit for data science and ML.
 Your data stays on your computer.
 
 ## v0.1 scope
-- [ ] Load CSV / Excel / Parquet
-- [ ] Data profiling
+- [X] Load CSV / Excel / Parquet
+- [X] Data profiling
 - [ ] Missing values
 - [ ] Duplicates and type fixes
 - [ ] Outliers
