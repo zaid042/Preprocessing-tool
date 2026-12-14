@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-import pytest 
+import pytest
 
 from preprocessing_tool import detect_column_types
 
@@ -19,6 +19,15 @@ def test_detect_types():
             ],
         }
     )
+    assert detect_column_types(df) == {
+        "age": "numeric",
+        "city": "categorical",
+        "flag": "boolean",
+        "joined": "datetime",
+        "review": "text",
+    }
+
+
 def test_rejects_non_dataframe():
     with pytest.raises(TypeError):
         detect_column_types([1, 2, 3])
@@ -38,10 +47,3 @@ def test_rejects_bad_sample_size():
 def test_sampling_still_works():
     df = pd.DataFrame({"city": ["Mumbai", "Pune"] * 100})
     assert detect_column_types(df, sample_size=10) == {"city": "categorical"}
-    assert detect_column_types(df) == {
-        "age": "numeric",
-        "city": "categorical",
-        "flag": "boolean",
-        "joined": "datetime",
-        "review": "text",
-    }
