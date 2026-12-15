@@ -13,8 +13,9 @@ Preprocessing-tool helps you clean and prepare tabular data without sending it a
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/Preprocessing-tool.git
+git clone https://github.com/zaid042/Preprocessing-tool.git
 cd Preprocessing-tool
+
 pip install -e .
 ```
 ## v0.1 scope
