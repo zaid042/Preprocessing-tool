@@ -1,7 +1,7 @@
 # Preprocessing-tool
 
 Local-first data preprocessing toolkit for data science and ML.
-Your data stays on your computer.
+Preprocessing-tool helps you clean and prepare tabular data without sending it anywhere. Load a CSV, Excel or Parquet file, profile it, fix missing values, duplicates, outliers and data types, then encode and scale features. Every step is recorded in a pipeline you can save and reuse on new data. Use it as a Python library or through the local Streamlit app.
 
 ## v0.1 scope
 - [X] Load CSV / Excel / Parquet
