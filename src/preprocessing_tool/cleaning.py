@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 
 from .base import BaseStep
+from .detection import detect_column_types
 
 
 class DuplicateRemover(BaseStep):
@@ -81,3 +82,61 @@ class DuplicateRemover(BaseStep):
 
         self._log(f"Removed {removed} duplicate row(s) out of {before}")
         return result.reset_index(drop=True)
+
+
+class MissingValueImputer(BaseStep):
+    """Fill missing values using values learned from the training data.
+
+    numeric_strategy: 'median' or 'mean' for numeric columns.
+    categorical_strategy: 'most_frequent' or 'constant' for categorical columns.
+    constant_value: used when categorical_strategy is 'constant'.
+    columns: columns to fill. None means all columns.
+    """
+
+    def __init__(
+        self,
+        numeric_strategy="median",
+        categorical_strategy="most_frequent",
+        constant_value="Unknown",
+        columns=None,
+    ):
+        self.numeric_strategy = numeric_strategy
+        self.categorical_strategy = categorical_strategy
+        self.constant_value = constant_value
+        self.columns = columns
+
+    def _fit(self, X):
+        if self.numeric_strategy not in ("mean", "median"):
+            raise ValueError("numeric_strategy must be 'mean' or 'median'")
+        if self.categorical_strategy not in ("most_frequent", "constant"):
+            raise ValueError("categorical_strategy must be 'most_frequent' or 'constant'")
+
+        targets = list(X.columns) if self.columns is None else list(self.columns)
+        unknown = [c for c in targets if c not in X.columns]
+        if unknown:
+            raise ValueError(f"Unknown columns: {unknown}")
+
+        types = detect_column_types(X)
+        self.fill_values_ = {}
+        self.skipped_ = []
+
+        for col in targets:
+            if X[col].isna().all():
+                self.skipped_.append(col)  # nothing to learn from
+            elif types[col] == "numeric":
+                self.fill_values_[col] = getattr(X[col], self.numeric_strategy)()
+            elif types[col] in ("categorical", "boolean"):
+                if self.categorical_strategy == "constant":
+                    self.fill_values_[col] = self.constant_value
+                else:
+                    self.fill_values_[col] = X[col].mode(dropna=True).iloc[0]
+            else:
+                self.skipped_.append(col)  # datetime and text are left alone
+
+    def _transform(self, X):
+        for col, value in self.fill_values_.items():
+            count = int(X[col].isna().sum())
+            if count:
+                X[col] = X[col].fillna(value)
+                self._log(f"Filled {count} missing value(s) in '{col}' with {value!r}")
+        return X
