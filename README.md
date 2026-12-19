@@ -21,8 +21,9 @@ pip install -e .
 ## v0.1 scope
 - [X] Load CSV / Excel / Parquet
 - [X] Data profiling
-- [ ] Missing values
-- [ ] Duplicates and type fixes
+- [X] Missing values
+- [X] Duplicates removal
+- [ ] type fixes
 - [ ] Outliers
 - [ ] Encoding
 - [ ] Scaling
